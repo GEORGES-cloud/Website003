@@ -7,7 +7,10 @@ import RevealText from './RevealText';
 
 /* Sesenta años de Marina Marbella sobre un raíl vertical que se dibuja con el
    scroll: cada hito enciende su nodo al entrar en cuadro y el último —Flamingo—
-   cierra en el rosa de marca. Fondo blanco (petición del cliente 2026-08-14:
+   cierra en AZUL MARINO (`navy`, el del logotipo original). Estuvo en rosa
+   hasta el 2026-12-10, cuando el cliente pidió ese bloque —año, nodo y sello—
+   en azul; el rosa sigue siendo el acento del resto de la web. Es el único
+   sitio de la web que usa el azul. Fondo blanco (petición del cliente 2026-08-14:
    antes era tinta): el hero de vídeo entra en oscuro, la sección respira en
    blanco y la historia de abajo vuelve al crema. */
 
@@ -32,12 +35,12 @@ function MilestoneRow({ m, reduce }: { m: Milestone; reduce: boolean }) {
       ref={ref}
       className="relative grid grid-cols-[44px_1fr] md:grid-cols-[64px_1fr] gap-5 md:gap-9 pb-16 md:pb-24 last:pb-0"
     >
-      {/* Nodo sobre el raíl — el hito de Flamingo lleva anillo doble en rosa */}
+      {/* Nodo sobre el raíl — el hito de Flamingo lleva anillo doble en azul */}
       <div className="relative flex justify-center pt-3 md:pt-4">
         <span
           className={`relative z-10 block rounded-full transition-all duration-500 ${
             accent
-              ? 'h-4 w-4 bg-flamingo ring-[6px] ring-flamingo/20'
+              ? 'h-4 w-4 bg-navy ring-[6px] ring-navy/20'
               : active
                 ? 'h-3.5 w-3.5 bg-ink ring-4 ring-ink/10'
                 : 'h-3 w-3 bg-white border border-ink/30'
@@ -50,7 +53,7 @@ function MilestoneRow({ m, reduce }: { m: Milestone; reduce: boolean }) {
         <div>
           <span
             className={`display-num block mb-3 transition-colors duration-500 ${
-              accent ? 'text-flamingo' : active ? 'text-ink' : 'text-ink/20'
+              accent ? 'text-navy' : active ? 'text-ink' : 'text-ink/20'
             }`}
             style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)' }}
           >
@@ -58,7 +61,9 @@ function MilestoneRow({ m, reduce }: { m: Milestone; reduce: boolean }) {
           </span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
             <h3 className="display text-2xl md:text-4xl text-ink">{m.title}</h3>
-            {accent && <FlamingoMark size={30} className="opacity-90" />}
+            {/* El sello va en azul marino SOLO aquí (2026-12-10): el resto de
+                sitios donde sale FlamingoMark siguen en rosa. */}
+            {accent && <FlamingoMark size={30} tone="navy" className="opacity-90" />}
           </div>
           <p className="font-sans text-base md:text-lg text-muted leading-relaxed max-w-md">{m.desc}</p>
         </div>

@@ -1,5 +1,8 @@
 type LogoVariant = 'full' | 'nav' | 'mark' | 'word' | 'bird' | 'hero';
-type LogoTone = 'ink' | 'white';
+/* `navy` solo existe para el flamenco suelto (`bird`): es el MISMO dibujo
+   repintado en el azul marino del logotipo original. Los SVG no tienen esa
+   tinta, así que ahí se comporta como `ink`. */
+type LogoTone = 'ink' | 'white' | 'navy';
 
 /**
  * Logotipo oficial del cliente, vectorizado desde el original de
@@ -67,12 +70,18 @@ export default function Logo({
   alt = 'Flamingo Yacht Club',
 }: LogoProps) {
   /* Variantes que son mapa de bits y no SVG: el arte nuevo del diseñador llegó
-     en WebP y se sirve recortado como PNG. Ignoran `tone` porque cada archivo
-     ya viene en su color —`hero` trae la palabra en BLANCO, así que solo vale
-     sobre fondo oscuro—. Si el diseñador manda los vectoriales: sustituirlos,
+     en WebP y se sirve recortado como PNG. Cada archivo ya viene en su color
+     —`hero` trae la palabra en BLANCO, así que solo vale sobre fondo oscuro, y
+     `tone` no le afecta—; la única excepción es el pájaro, que tiene una
+     segunda copia en azul. Si el diseñador manda los vectoriales: sustituirlos,
      vaciar este mapa y actualizar `RATIO`. */
   const RASTER: Partial<Record<LogoVariant, string>> = {
-    bird: '/brand/logo-bird.png',
+    /* El pájaro viene en rosa salvo que se pida `navy`: ese archivo es este
+       mismo PNG con los píxeles visibles repintados a #112852 (el azul del
+       logotipo original), alfa intacto. Lo pidió el cliente el 2026-12-10
+       para el hito de 2026 de Nosotros. Si algún día llega el SVG, los dos
+       se sustituyen de golpe. */
+    bird: tone === 'navy' ? '/brand/logo-bird-navy.png' : '/brand/logo-bird.png',
     /* Solo FLAMINGO / YACHT CLUB, sin el flamenco encima (2026-11-09). Es el
        MISMO archivo del disenador recortado por abajo: filas 408-610 del
        logo-hero.png original, a ancho completo. Ese ancho completo es
@@ -101,8 +110,8 @@ export default function Logo({
    sobre el agua: era el último sitio donde sobrevivía el flamenco antiguo.
    `size` es el ALTO, no el ancho: el pájaro nuevo es vertical (0,57:1) donde
    el viejo era apaisado (1,26:1), así que medirlo por el ancho cambiaba el
-   alto de golpe y descuadraba los cuatro sitios. Ignora `tone`: el arte ya
-   viene en rosa. */
+   alto de golpe y descuadraba los cuatro sitios. El arte viene en rosa; el
+   único `tone` que lo cambia es `navy` (ver arriba). */
 export function FlamingoMark({
   size = 76,
   tone = 'ink',

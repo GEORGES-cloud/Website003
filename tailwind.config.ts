@@ -21,6 +21,13 @@ const config: Config = {
         // Único color de marca (el flamenco del logo). Reservado para acentos
         // puntuales — nunca como color de sección ni de texto corrido.
         flamingo: '#f97ccf',
+        /* Azul marino del logotipo original del cliente, muestreado del arte
+           que mando el 2026-12-10 (#112852, el color solido de las letras).
+           Por ahora SOLO lo usa el hito de 2026 en los hitos de Nosotros
+           (numero, nodo del rail y sello del flamenco): el cliente pidio ese
+           bloque en azul y nada mas. El rosa sigue siendo el acento del resto
+           de la web. */
+        navy: '#112852',
       },
       fontFamily: {
         sans: ['var(--font-manrope)', 'system-ui', 'sans-serif'],
