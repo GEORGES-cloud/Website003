@@ -26,3 +26,30 @@ export const PHONE_LABEL: Record<string, string> = {
    nuevo. Literal, como en lib/legal.ts: CONTACT_EMAIL solo existe en el
    servidor y el footer se renderiza sin el. */
 export const CLUB_EMAIL = 'Hello@flamingoyachtclub.com';
+
+/* Perfiles publicos del club. UNICA fuente de verdad: los usa el pie
+   (`SocialLinks`) y, si algun dia hace falta, los datos estructurados de
+   Google (`sameAs`). Son enlaces y nada mas: sin API, sin token, sin app de
+   desarrollador. Para anadir o quitar una red, se toca SOLO esta lista; con
+   la lista vacia el pie no pinta nada.
+   OJO: `id` tiene que coincidir con una clave de ICONS en SocialLinks.tsx.
+   Las URLs van LIMPIAS, sin parametros: el cliente mando la de LinkedIn con
+   `?viewAsMember=true` pegado, que es el modo "ver como visitante" que le
+   anade LinkedIn al administrador cuando mira su propia pagina. No pinta nada
+   en un enlace publico. Comprobado el 2026-12-11 sin sesion iniciada: la
+   pagina responde 200 y se titula "Flamingo Yacht Club".
+   La de Facebook llego como enlace "compartir" de la app del movil
+   (`facebook.com/share/18uCR4h1xU/?mibextid=...`). Eso es un redirector con
+   seguimiento, no la direccion de la pagina: aqui va la CANONICA a la que
+   lleva, la que el propio Facebook declara en su `rel=canonical`. Si algun
+   dia la pagina estrena nombre de usuario (`facebook.com/flamingoyachtclub`),
+   esta URL con el ID numerico seguira funcionando igual. */
+export const SOCIALS: { id: string; label: string; href: string }[] = [
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/flamingoyachtclub/' },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    href: 'https://www.facebook.com/people/Flamingo-Yacht-Club/61595887266818/',
+  },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/flamingo-yacht-club/' },
+];

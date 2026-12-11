@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 import { CLUB_EMAIL, CLUB_PHONE_DISPLAY, CLUB_PHONE_E164 } from '@/lib/contact';
 
 interface FooterProps {
@@ -96,6 +97,7 @@ export default function Footer({ locale }: FooterProps) {
             >
               {CLUB_EMAIL}
             </a>
+            <SocialLinks className="mt-7" />
           </div>
         </div>
 
