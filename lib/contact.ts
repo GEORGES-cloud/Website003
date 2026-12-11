@@ -39,17 +39,15 @@ export const CLUB_EMAIL = 'Hello@flamingoyachtclub.com';
    en un enlace publico. Comprobado el 2026-12-11 sin sesion iniciada: la
    pagina responde 200 y se titula "Flamingo Yacht Club".
    La de Facebook llego como enlace "compartir" de la app del movil
-   (`facebook.com/share/18uCR4h1xU/?mibextid=...`). Eso es un redirector con
-   seguimiento, no la direccion de la pagina: aqui va la CANONICA a la que
-   lleva, la que el propio Facebook declara en su `rel=canonical`. Si algun
-   dia la pagina estrena nombre de usuario (`facebook.com/flamingoyachtclub`),
-   esta URL con el ID numerico seguira funcionando igual. */
+   (`facebook.com/share/18uCR4h1xU/?mibextid=...`): eso es un redirector con
+   seguimiento, nunca la direccion de la pagina. De ahi se saco la canonica,
+   que entonces era la fea con el ID numerico
+   (`/people/Flamingo-Yacht-Club/61595887266818/`) porque la pagina aun no
+   tenia nombre de usuario. El cliente lo reservo el mismo 2026-12-11 y desde
+   entonces la canonica es la corta, igual que el handle de Instagram. La del
+   ID numerico sigue funcionando, pero esta es la buena. */
 export const SOCIALS: { id: string; label: string; href: string }[] = [
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/flamingoyachtclub/' },
-  {
-    id: 'facebook',
-    label: 'Facebook',
-    href: 'https://www.facebook.com/people/Flamingo-Yacht-Club/61595887266818/',
-  },
+  { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/flamingoyachtclub' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/flamingo-yacht-club/' },
 ];
