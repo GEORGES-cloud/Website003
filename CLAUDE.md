@@ -23,6 +23,13 @@ Marina Marbella, S.A. Next.js 14 (App Router) + Tailwind + next-intl
 
 ## Dirección de diseño (acordada con el cliente — no desviarse)
 
+- **OJO, esto se está moviendo (2026-12-11).** El cliente dijo que se está
+  alejando del rosa y que espera arte nuevo del diseñador: el flamenco "más
+  esbelto y elegante", en AZUL OSCURO. Mientras llega, va quitando el rosa
+  de sitio en sitio (el hito de 2026 el día 10, el pájaro del pie el día 11).
+  Lo de abajo sigue siendo verdad, pero no lo defiendas como si fuera
+  inamovible: si pide quitar más rosa, es la dirección que ya lleva.
+
 - Monocromo/minimal estilo De Antonio Yachts. El rosa `#f97ccf` es el color de
   acento de la web (lo trajo el arte nuevo del diseñador el 2026-09-24 y
   sustituyó al `#E31C5F` anterior en TODAS partes: tema, SVG de marca e icono
@@ -82,9 +89,11 @@ Marina Marbella, S.A. Next.js 14 (App Router) + Tailwind + next-intl
 - La tinta del wordmark la decide sola `white` (el flag `data-navbar-on-dark`
   que ponen `PageHero` con foto y `HeroVideo`): blanco sobre Puerto base,
   Nosotros y Contacto; tinta sobre Membresía y Flota, cuyos heros son claros.
-- En el **footer** va SOLO el flamenco (`logo-bird.png`, variante `bird`,
-  2026-09-23). Antes estuvo el wordmark (2026-08-10) y luego el lockup `nav`
-  con flamenco (2026-08-27); el cliente acabó pidiendo la marca sola. El
+- En el **footer** va SOLO el flamenco (variante `bird`, 2026-09-23), y desde
+  el 2026-12-11 **en BLANCO** (`tone="white"` → `logo-bird-white.png`), no en
+  rosa: el cliente lo pidió "más limpio y elegante" mientras llega el arte
+  nuevo. Antes estuvo el wordmark (2026-08-10) y luego el lockup `nav` con
+  flamenco (2026-08-27); el cliente acabó pidiendo la marca sola. El
   "powered by Marina Marbella" sigue como texto HTML debajo, y el pájaro lleva
   `mx-auto` porque es más estrecho que esa línea.
 - **`logo-bird.png` es la ÚNICA excepción a la regla del SVG.** Es el arte
@@ -102,10 +111,16 @@ Marina Marbella, S.A. Next.js 14 (App Router) + Tailwind + next-intl
   **Ese titular ya no es rosa**: el 2026-12-10 el cliente lo pasó al azul
   `navy` (ver "Dirección de diseño"). El aviso sigue valiendo para cualquier
   otro rosa sobre crema o blanco.
-- **`logo-bird-navy.png`** es el mismo `logo-bird.png` con los píxeles visibles
-  repintados a `#112852` y el alfa intacto (`sharp`, 2026-12-10). Lo sirve
-  `Logo`/`FlamingoMark` con `tone="navy"`, y hoy solo lo pide el hito de 2026.
-  Si llega el SVG del flamenco, se sustituyen LOS DOS.
+- **El flamenco tiene TRES tintas**, y las tres son el mismo dibujo con los
+  píxeles visibles repintados y el alfa intacto (hechas con `sharp`; el script
+  vive en el historial de esta sesión):
+  - `logo-bird.png` — el rosa del diseñador. Funnel de "Únete al club" y 404,
+    los dos sobre fondo claro.
+  - `logo-bird-navy.png` — `#112852` (2026-12-10). Solo el hito de 2026.
+  - `logo-bird-white.png` — blanco puro (2026-12-11). Solo el footer.
+
+  Las sirve `Logo`/`FlamingoMark` por `tone`. **Si llega el SVG del flamenco
+  —o el arte nuevo— hay que sustituir LAS TRES.**
 - **Icono de pestana** (`app/icon.png` 512px y `app/favicon.ico` con 16/32/48):
   flamenco NUEVO en rosa sobre cuadrado tinta `#1A1916`, con 12% de margen
   (2026-09-24). Fondo oscuro a proposito: el rosa nuevo es claro y sobre el

@@ -1,7 +1,8 @@
 type LogoVariant = 'full' | 'nav' | 'mark' | 'word' | 'bird' | 'hero';
 /* `navy` solo existe para el flamenco suelto (`bird`): es el MISMO dibujo
    repintado en el azul marino del logotipo original. Los SVG no tienen esa
-   tinta, así que ahí se comporta como `ink`. */
+   tinta, así que ahí se comporta como `ink`. `white` sí existe para todos:
+   en los SVG es el archivo `-white`, y en el pájaro una tercera copia. */
 type LogoTone = 'ink' | 'white' | 'navy';
 
 /**
@@ -76,12 +77,20 @@ export default function Logo({
      segunda copia en azul. Si el diseñador manda los vectoriales: sustituirlos,
      vaciar este mapa y actualizar `RATIO`. */
   const RASTER: Partial<Record<LogoVariant, string>> = {
-    /* El pájaro viene en rosa salvo que se pida `navy`: ese archivo es este
-       mismo PNG con los píxeles visibles repintados a #112852 (el azul del
-       logotipo original), alfa intacto. Lo pidió el cliente el 2026-12-10
-       para el hito de 2026 de Nosotros. Si algún día llega el SVG, los dos
-       se sustituyen de golpe. */
-    bird: tone === 'navy' ? '/brand/logo-bird-navy.png' : '/brand/logo-bird.png',
+    /* El pájaro tiene tres tintas, y las tres son el MISMO dibujo con los
+       píxeles visibles repintados y el alfa intacto:
+         ink (por defecto)  el rosa del diseñador — funnel y 404
+         navy  #112852, el azul del logotipo viejo — hito de 2026 (2026-12-10)
+         white  blanco puro — el pie (2026-12-11)
+       El cliente se está alejando del rosa y espera arte nuevo del flamenco
+       en azul oscuro; mientras llega, el pie va en blanco. Cuando llegue ese
+       arte (o el SVG) hay que sustituir LAS TRES. */
+    bird:
+      tone === 'navy'
+        ? '/brand/logo-bird-navy.png'
+        : tone === 'white'
+          ? '/brand/logo-bird-white.png'
+          : '/brand/logo-bird.png',
     /* Solo FLAMINGO / YACHT CLUB, sin el flamenco encima (2026-11-09). Es el
        MISMO archivo del disenador recortado por abajo: filas 408-610 del
        logo-hero.png original, a ancho completo. Ese ancho completo es
