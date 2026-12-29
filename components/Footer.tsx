@@ -124,6 +124,18 @@ export default function Footer({ locale }: FooterProps) {
             </Link>
           </div>
         </div>
+
+        {/* Firma del estudio que hace la web (petición del dueño del estudio, 2026-12-29). */}
+        <p className="mt-8 text-center font-sans text-xs text-white/50">
+          <a
+            href="https://barriostudio.es"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-white transition-colors"
+          >
+            Powered by Barrio Studio
+          </a>
+        </p>
       </div>
     </footer>
   );
