@@ -62,7 +62,15 @@ export async function generateMetadata({
       canonical: `/${locale}`,
       languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), 'x-default': '/es' },
     },
-    openGraph: { locale: ogLocale[locale] ?? 'es_ES' },
+    // Next sustituye el bloque openGraph entero del layout raíz, no lo mezcla: la imagen hay que repetirla aquí
+    // o el enlace se comparte sin foto. Sin título propio, cada página usa el suyo en su idioma.
+    openGraph: {
+      type: 'website',
+      siteName: 'Flamingo Yacht Club',
+      locale: ogLocale[locale] ?? 'es_ES',
+      images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Flamingo Yacht Club' }],
+    },
+    twitter: { card: 'summary_large_image', images: ['/opengraph-image.jpg'] },
   };
 }
 
